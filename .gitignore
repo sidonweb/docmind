@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Environment variables (sensitive data)
+.env
+.env.local
+.env.*.local
+
+# Build/Output directories
+dist/
+build/
+out/
+.next/
+.nuxt/
+
+# Logs and debugging
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE/Editor files (optional)
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Optional caches
+.npm/
+.eslintcache
+.prettierignore   

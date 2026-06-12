@@ -1,0 +1,44 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+// ── Document ──────────────────────────────────
+// One row per uploaded PDF.
+
+model Document {
+  id         String   @id @default(uuid())
+  filename   String
+  totalChunks Int     @default(0)
+  createdAt  DateTime @default(now())
+
+  chunks Chunk[]
+
+  @@map("documents")
+}
+
+// ── Chunk ─────────────────────────────────────
+// One row per text chunk extracted from a document.
+// The embedding column holds a 1536-dim vector
+// (matches text-embedding-3-small output dimensions).
+
+model Chunk {
+  id         String                  @id @default(uuid())
+  documentId String
+  content    String                  // raw text of the chunk
+  embedding  Unsupported("vector(1536)")
+  pageNumber Int?                    // optional — useful for citations
+  chunkIndex Int                     // position within the document
+  createdAt  DateTime                @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+  @@map("chunks")
+}
